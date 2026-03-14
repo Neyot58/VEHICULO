@@ -1,0 +1,124 @@
+using System;
+
+class Vehiculo
+{
+    private string marca;
+    private string modelo;
+    private int anio;
+
+    public Vehiculo(string marca, string modelo, int anio)
+    {
+        this.marca = marca;
+        this.modelo = modelo;
+        this.anio = anio;
+    }
+
+    public string Marca { get { return marca; } set { marca = value; } }
+    public string Modelo { get { return modelo; } set { modelo = value; } }
+    public int Anio { get { return anio; } set { anio = value; } }
+
+    public virtual void MostrarInformacion()
+    {
+        Console.WriteLine("Marca: " + marca);
+        Console.WriteLine("Modelo: " + modelo);
+        Console.WriteLine("Año: " + anio);
+    }
+
+    public virtual void MostrarMotor()
+    {
+        Console.WriteLine("Información del motor no especificada.");
+    }
+}
+
+class Carro : Vehiculo
+{
+    private int numeroPuertas;
+
+    public Carro(string marca, string modelo, int anio, int numeroPuertas)
+        : base(marca, modelo, anio)
+    {
+        this.numeroPuertas = numeroPuertas;
+    }
+
+    public int NumeroPuertas { get { return numeroPuertas; } set { numeroPuertas = value; } }
+
+    public override void MostrarInformacion()
+    {
+        base.MostrarInformacion();
+        Console.WriteLine("Número de puertas: " + numeroPuertas);
+    }
+
+    public override void MostrarMotor()
+    {
+        Console.WriteLine("El motor es de gasolina.");
+    }
+}
+
+class Camion : Vehiculo
+{
+    private double capacidadCarga;
+
+    public Camion(string marca, string modelo, int anio, double capacidadCarga)
+        : base(marca, modelo, anio)
+    {
+        this.capacidadCarga = capacidadCarga;
+    }
+
+    public double CapacidadCarga { get { return capacidadCarga; } set { capacidadCarga = value; } }
+
+    public override void MostrarInformacion()
+    {
+        base.MostrarInformacion();
+        Console.WriteLine("Capacidad de carga: " + capacidadCarga + " toneladas");
+    }
+
+    public override void MostrarMotor()
+    {
+        Console.WriteLine("El motor es diésel.");
+    }
+}
+
+class Camioneta : Vehiculo
+{
+    private string traccion;
+
+    public Camioneta(string marca, string modelo, int anio, string traccion)
+        : base(marca, modelo, anio)
+    {
+        this.traccion = traccion;
+    }
+
+    public string Traccion { get { return traccion; } set { traccion = value; } }
+
+    public override void MostrarInformacion()
+    {
+        base.MostrarInformacion();
+        Console.WriteLine("Tracción: " + traccion);
+    }
+
+    public override void MostrarMotor()
+    {
+        Console.WriteLine("El motor es eléctrico.");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("=== CARRO ===");
+        Carro carro = new Carro("Toyota", "Corolla", 2022, 4);
+        carro.MostrarInformacion();
+        carro.MostrarMotor();
+
+        Console.WriteLine("\n=== CAMION ===");
+        Camion camion = new Camion("Ford", "F-750", 2021, 5.5);
+        camion.MostrarInformacion();
+        camion.MostrarMotor();
+
+        Console.WriteLine("\n=== CAMIONETA ===");
+        Camioneta camioneta = new Camioneta("Chevrolet", "Silverado", 2023, "4x4");
+        camioneta.MostrarInformacion();
+        camioneta.MostrarMotor();
+    }
+}
